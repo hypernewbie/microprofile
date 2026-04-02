@@ -7808,7 +7808,20 @@ const char g_MicroProfileHtml_end_5[] =
 "\n"
 "	for(let nLog = 0; nLog < NumLogs; nLog++)\n"
 "	{\n"
-"		let MaxStack = S.MaxStack[nLog];\n"
+"		let SrcTypeArray = S.TypeArray[nLog];\n"
+"		let SrcTimeArray = S.TimeArray[nLog];\n"
+"		let SrcIndexArray = S.IndexArray[nLog];\n"
+"		let len = SrcTypeArray.length;\n"
+"		// [UAA] - BEGIN - Recompute MaxStack from filtered data (original S.MaxStack was computed from unfiltered data; discard can unbalance push/pop)\n"
+"		let MaxStack = 0;\n"
+"		{ let sp = 0;\n"
+"		  for (let i = 0; i < len; i++) {\n"
+"		    let t = SrcTypeArray[i];\n"
+"		    if (t == 1 && !(S.TimerInfo[SrcIndexArray[i]].flags & FLAGS_SECTION)) { sp++; if (sp > MaxStack) MaxStack = sp; }\n"
+"		    else if (t == 0 && !(S.TimerInfo[SrcIndexArray[i]].flags & FLAGS_SECTION) && sp > 0) sp--;\n"
+"		  } if (MaxStack == 0) MaxStack = 1; }\n"
+"		S.MaxStack[nLog] = MaxStack;\n"
+"		// [UAA] - END - Recompute MaxStack from filtered data\n"
 "		let SectionColorStack = new Array(MaxStack);\n"
 "		SectionColorStack[0] = CIDFail;\n"
 "		let StackPos = 0;\n"
@@ -7838,11 +7851,6 @@ const char g_MicroProfileHtml_end_5[] =
 "			Rows[i] = Row;\n"
 "		}\n"
 "		let RootSectionColor = CIDFail;\n"
-"\n"
-"		let SrcTypeArray = S.TypeArray[nLog];\n"
-"		let SrcTimeArray = S.TimeArray[nLog];\n"
-"		let SrcIndexArray = S.IndexArray[nLog];\n"
-"		let len = SrcTypeArray.length;\n"
 "\n"
 "		for(let i = 0; i < len; ++i)\n"
 "		{\n"
@@ -8322,7 +8330,11 @@ const char g_MicroProfileHtml_end_5[] =
 "\n"
 "function ColorFromString(Name, S, L)\n"
 "{\n"
-"	let H = StringColorIndex(Name);\n"
+"	let H = Stri";
+
+const size_t g_MicroProfileHtml_end_5_size = sizeof(g_MicroProfileHtml_end_5);
+const char g_MicroProfileHtml_end_6[] =
+"ngColorIndex(Name);\n"
 "	return \"hsl(\" + H + \",\" + S + \"%, \" + L+ \"%)\";\n"
 "}\n"
 "function LerpColor(v)\n"
@@ -8357,11 +8369,7 @@ const char g_MicroProfileHtml_end_5[] =
 "		G = G_1 * v0 + G_2 * v;\n"
 "		B = B_1 * v0 + B_2 * v;\n"
 "	}\n"
-"	R";
-
-const size_t g_MicroProfileHtml_end_5_size = sizeof(g_MicroProfileHtml_end_5);
-const char g_MicroProfileHtml_end_6[] =
-" *= 255;\n"
+"	R *= 255;\n"
 "	G *= 255;\n"
 "	B *= 255;\n"
 "	return \"rgb(\" + R.toFixed(0) + \",\" + G.toFixed(0) + \",\" + B.toFixed(0) + \")\";\n"

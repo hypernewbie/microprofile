@@ -7820,7 +7820,6 @@ const char g_MicroProfileHtml_end_5[] =
 "		    if (t == 1 && !(S.TimerInfo[SrcIndexArray[i]].flags & FLAGS_SECTION)) { sp++; if (sp > MaxStack) MaxStack = sp; }\n"
 "		    else if (t == 0 && !(S.TimerInfo[SrcIndexArray[i]].flags & FLAGS_SECTION) && sp > 0) sp--;\n"
 "		  } if (MaxStack == 0) MaxStack = 1; }\n"
-"		S.MaxStack[nLog] = MaxStack;\n"
 "		// [UAA] - END - Recompute MaxStack from filtered data\n"
 "		let SectionColorStack = new Array(MaxStack);\n"
 "		SectionColorStack[0] = CIDFail;\n"
@@ -8330,12 +8329,12 @@ const char g_MicroProfileHtml_end_5[] =
 "\n"
 "function ColorFromString(Name, S, L)\n"
 "{\n"
-"	let H = Stri";
+"	let H = StringColorIndex(Name);\n"
+"	return \"hs";
 
 const size_t g_MicroProfileHtml_end_5_size = sizeof(g_MicroProfileHtml_end_5);
 const char g_MicroProfileHtml_end_6[] =
-"ngColorIndex(Name);\n"
-"	return \"hsl(\" + H + \",\" + S + \"%, \" + L+ \"%)\";\n"
+"l(\" + H + \",\" + S + \"%, \" + L+ \"%)\";\n"
 "}\n"
 "function LerpColor(v)\n"
 "{\n"

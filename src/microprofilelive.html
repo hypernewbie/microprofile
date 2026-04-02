@@ -21,7 +21,7 @@
 
 <style>
 /* about css: http://bit.ly/1eMQ42U */
-body {margin: 0px;padding: 0px; font: 14px Consolas, Monaco, monospace;background-color:#272822; color:#f8f8f2;overflow:hidden;}
+body {margin: 0px;padding: 0px; font: 14px Consolas, Monaco, monospace;/* [UAA] */background-color:#1c212b; color:#f8f8f2;overflow:hidden;}
 ul {list-style-type: none;margin: 0;padding: 0;}
 li{display: inline; float:left;border:5px; position:relative;text-align:center;}
 a {
@@ -36,7 +36,7 @@ a {
     background-color: transparent;
 }
 a:hover, a:active{
-	background-color: #3e3d32;
+	/* [UAA] */background-color: #2a2d3a;
 }
 
 ul ul {
@@ -54,10 +54,10 @@ ul li ul li{ display:block;float:none;width:100%;}
 li li a{ display:block;float:none;width:100%;text-align:left;}
 #nav li:hover div {margin-left:0;}
 .dropzone {display:flex;justify-content:center;align-items:center;font-size:50px;position: fixed; top: 0; left: 0; z-index: 9999999999; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);transition: visibility 175ms, opacity 175ms;}
-.help {position:absolute;z-index:5;text-align:left;padding:2px;margin-left:-999em;background-color: #1e1f1c; color: #f8f8f2; border: 1px solid #49483E; width:300px;}
-.helpstart {position:absolute;z-index:5;text-align:left;padding:2px;background-color: #1e1f1c; color: #f8f8f2; border: 1px solid #49483E; width:300px;display:none}
+.help {position:absolute;z-index:5;text-align:left;padding:2px;margin-left:-999em;/* [UAA] */background-color: #171b24; color: #f8f8f2; border: 1px solid #3a3f52; width:300px;}
+.helpstart {position:absolute;z-index:5;text-align:left;padding:2px;/* [UAA] */background-color: #171b24; color: #f8f8f2; border: 1px solid #3a3f52; width:300px;display:none}
 .root {z-index:1;position:absolute;top:0px;left:0px;}
-.filterinputsearchdiv{position:fixed; background-color: #1e1f1c; color: #f8f8f2; border: 1px solid #49483E; display:none;}
+.filterinputsearchdiv{position:fixed; /* [UAA] */background-color: #171b24; color: #f8f8f2; border: 1px solid #3a3f52; display:none;}
 .filterinputsearch{width:100px;}
   #popup-overlay {
     display: none;
@@ -71,10 +71,10 @@ li li a{ display:block;float:none;width:100%;text-align:left;}
   }
 
   #popup-box {
-    background: #1e1f1c;
+    /* [UAA] */background: #171b24;
     color: #f8f8f2;
     padding: 20px 30px;
-    border: 1px solid #49483E;
+    /* [UAA] */border: 1px solid #3a3f52;
     border-radius: 8px;
     box-shadow: 0 0 20px rgba(0,0,0,0.3);
     min-width: 320px;
@@ -224,9 +224,9 @@ var ViewIndex = 0;
 
 var nWidth = CanvasDetailedView.width;
 var nHeight = CanvasDetailedView.height;
-var nBackColors = ['#1e1f1c', '#272822' ];
-var nBackColorsDark = ['#141512', '#1e1f1c' ];
-var nBackColorOffset = '#3e3d32';
+/* [UAA] - Purple theme */var nBackColors = ['#171b24', '#1c212b' ];
+/* [UAA] - Purple theme */var nBackColorsDark = ['#111520', '#171b24' ];
+/* [UAA] */var nBackColorOffset = '#2a2d3a';
 const FontHeight = 12;
 const FontHeightLarge = 14;
 const FontHeightLarger = 22;
@@ -1216,7 +1216,7 @@ function DrawBars(View, LocalMouseX, LocalMouseY, SubIndex)
 	context.fillStyle = '#ffffff';
 	context.fillText(Title, w / 2.0, FontHeight);
 	context.textAlign = 'left';
-	context.fillStyle = '#75715e';
+	/* [UAA] */context.fillStyle = '#5a6073';
 	var BaseY = 20;
 	if(SubIndex == X7BarFirstView)
 	{
@@ -1272,7 +1272,7 @@ function DrawBars(View, LocalMouseX, LocalMouseY, SubIndex)
 			context.textAlign = 'left';
 			context.textBaseline = 'middle';
 			var m = context.measureText(BarNames[i]);
-			context.fillStyle = '#1e1f1c';
+			/* [UAA] */context.fillStyle = nBackColors[0];
 			context.fillText(BarNames[i], -1, -1);
 			context.fillStyle = '#f8f8f2';
 			context.fillText(BarNames[i], 0, 0);
@@ -1983,7 +1983,7 @@ function DrawGraphThreadExclusive(View, LocalMouseX, LocalMouseY, SubIndex, Spli
 				context.fill();
 
 			}
-			context.fillStyle = '#75715e';
+			/* [UAA] */context.fillStyle = '#5a6073';
 			context.textAlign='right';
 			context.fillText('100%', nWidth, hstart + FontHeight);
 			context.textAlign='left';
@@ -2078,7 +2078,7 @@ function DrawGraphPercentile(View, LocalMouseX, LocalMouseY, SubIndex)
 							let Y = TimerState.tooltipysoft;
 							let wtext = context.measureText(tooltipstring, XPos, Y).width;
 							let X = Math.max(0, XPos - wtext);
-							context.fillStyle = '#1e1f1c';
+							/* [UAA] */context.fillStyle = nBackColors[0];
 							context.fillRect(X - 1, Y-1 , wtext+2, BoxHeight+2);
 							context.fillStyle = '#f8f8f2';
 							context.textAlign = 'right';
@@ -2155,7 +2155,7 @@ function DrawGraphPercentile(View, LocalMouseX, LocalMouseY, SubIndex)
 					context.fill();
 				}
 				context.globalAlpha = 1;
-				context.fillStyle = '#75715e';
+				/* [UAA] */context.fillStyle = '#5a6073';
 				context.textAlign='right';
 				context.fillText(FormatTimeText(Reference, T), nWidth, hstart + FontHeight);
 				context.fillText('100%', nWidth, hstart + gh-2);
@@ -2210,8 +2210,8 @@ function DrawGraphPercentile(View, LocalMouseX, LocalMouseY, SubIndex)
 function DrawGraphViewLargeHeader(context, Text, Y, TextOffset)
 {
 	context.textAlign = "left";
-	context.fillStyle = "#75715e";
-	context.strokeStyle = "#75715e";
+	/* [UAA] */context.fillStyle = "#5a6073";
+	/* [UAA] */context.strokeStyle = "#5a6073";
 	context.textBaseline = "top";
 	context.font = FontLarger;
 	context.beginPath();
@@ -2369,7 +2369,7 @@ function DrawGraph(View, LocalMouseX, LocalMouseY, SubIndex, Split)
 						let str = '' + FormatTimeText(Time[index], T);
 						let w = context.measureText(str, XPos, Y).width;
 						let X = Math.max(0, XPos - w);
-						context.fillStyle = '#1e1f1c';
+						/* [UAA] */context.fillStyle = nBackColors[0];
 						context.fillRect(X - 1, Y-1 , w+2, BoxHeight+2);
 						context.fillStyle = '#f8f8f2';
 						context.textAlign = 'right';
@@ -2455,7 +2455,7 @@ function DrawGraph(View, LocalMouseX, LocalMouseY, SubIndex, Split)
 
 
 					context.globalAlpha = 1;
-					context.fillStyle = '#75715e';
+					/* [UAA] */context.fillStyle = '#5a6073';
 					context.textAlign='right';
 					context.fillText(FormatTimeText(Reference, T), nWidth, hstart + FontHeight);
 					{
@@ -2481,7 +2481,7 @@ function DrawGraph(View, LocalMouseX, LocalMouseY, SubIndex, Split)
 						let str = '' + FormatTimeText(Value, T);
 						let X = nWidth;
 						let w = context.measureText(str, X, Y).width;
-						context.fillStyle = '#1e1f1c';
+						/* [UAA] */context.fillStyle = nBackColors[0];
 						let a = context.globalAlpha;
 						context.globalAlpha = 0.3;
 						context.fillRect(X-w, Y-1-FontHeight , w+2, BoxHeight+2);
@@ -2684,8 +2684,8 @@ function DrawHistory(View, LocalMouseX, LocalMouseY)
 
 
 	var fH = fHeight - fHeightScale * Settings.TargetTime;
-	context.fillStyle = '#75715e';
-	context.strokeStyle = '#75715e';	context.beginPath();
+	/* [UAA] */context.fillStyle = '#5a6073';
+	/* [UAA] */context.strokeStyle = '#5a6073';	context.beginPath();
 	context.moveTo(0, fH);
 	context.lineTo(nWidth, fH);
 	// context.closePath();
@@ -2884,7 +2884,7 @@ function DrawGraphSettingsMenu(context, XBase, Y, width, height)
 				let MenuText = ">";
 				let w2 = 2 + context.measureText(MenuText).width;
 				let bMouseInside = MouseInside(X, Y, w2, 4 + FontHeight);
-				context.fillStyle = bMouseInside || (SubMenuGraphSettings == SubMenuActive && SubMenuGraphSettingsIndex == NumGraphs) ? nBackColors[1] : '#1e1f1c';
+				context.fillStyle = bMouseInside || (SubMenuGraphSettings == SubMenuActive && SubMenuGraphSettingsIndex == NumGraphs) ? nBackColors[1] : /* [UAA] */ nBackColors[0];
 				context.fillRect(X, Y, w2, 4 + FontHeight);
 				context.fillStyle = '#ffffff';
 				context.fillText(MenuText, X, Y + FontHeight);
@@ -2922,7 +2922,7 @@ function DrawCaptureMenu(context)
 	var Y = nHeight - 30;
 	MouseInCaptureButton = MouseInside(X, Y, w, 4 + FontHeight);
 	context.textAlign = 'center';
-	context.fillStyle = MouseInCaptureButton ? nBackColors[1] : '#1e1f1c';
+	context.fillStyle = MouseInCaptureButton ? nBackColors[1] : /* [UAA] */ nBackColors[0];
 	context.fillRect(X, Y, w, 4 + FontHeight);
 	context.fillStyle = '#f8f8f2';
 	context.fillText(CaptureText, XCenter, Y + FontHeight);
@@ -2933,7 +2933,7 @@ function DrawCaptureMenu(context)
 	var MenuText = "^";
 	var w2 = 10 + context.measureText(MenuText).width;
 	var bMouseInCaptureMenu = MouseInside(X, Y, w2, 4 + FontHeight);
-	context.fillStyle = bMouseInCaptureMenu ? nBackColors[1] : '#1e1f1c';
+	context.fillStyle = bMouseInCaptureMenu ? nBackColors[1] : /* [UAA] */ nBackColors[0];
 	context.fillRect(X, Y, w2, 4 + FontHeight);
 
 	context.fillStyle = '#ffffff';
@@ -2944,7 +2944,7 @@ function DrawCaptureMenu(context)
 	{
 		let text = FormatTime(CaptureTriggerDelta);
 		let w = 10 + context.measureText("text").width;
-		context.fillStyle = '#1e1f1c';
+		/* [UAA] */context.fillStyle = nBackColors[0];
 		context.fillRect(X1, Y, w, 4 + FontHeight);
 		context.fillStyle = '#ffffff';
 		context.fillText(text, X1 + w*0.5, Y + FontHeight);
@@ -2960,7 +2960,7 @@ function DrawCaptureMenu(context)
 		let Threshold = FormatTime(Settings.AutoCaptureTheshold);
 		let str = "Autocapture " + AutoStatus + " Source:'" + Source + "' Threshold:" + Threshold + "ms Repeat=" + (Pending?Settings.AutoCaptureRepeat:AutoCaptureEnabled);
 		let w = 10 + context.measureText(str).width;
-		context.fillStyle = '#1e1f1c';
+		/* [UAA] */context.fillStyle = nBackColors[0];
 		context.fillRect(X1, Y, w, 4 + FontHeight);
 		context.fillStyle = '#ffffff';
 		context.fillText(str, X1 + w*0.5, Y + FontHeight);
@@ -3288,7 +3288,7 @@ function DrawTopMenu()
 		{
 			var w = context.measureText(Item.name).width + 4;
 			var MouseIn = MouseInY && MouseX >= X && MouseX < X + w;
-			var color = MouseIn ? nBackColors[1] : "#1e1f1c";
+			var color = MouseIn ? nBackColors[1] : /* [UAA] */ nBackColors[0];
 			Item.x = X;
 			Item.y = Y + MenuBoxHeight;
 			if(MouseIn)
@@ -4859,7 +4859,7 @@ function DrawMenuTimer()
 			{
 				if(Y > YStart)
 				{
-					var ParentColor = TimerArray[v.parent].e ? '#f8f8f2' : '#75715e';
+					var ParentColor = TimerArray[v.parent].e ? '#f8f8f2' : /* [UAA] */'#5a6073';
 					bMouseIn = MouseY >= Y && MouseY < Y + BoxHeight && !MouseTaken;
 					bgcolor = bMouseIn ? nBackColorOffset : nBackColors[nColorIndex];
 					TextY = Y+BoxHeight-FontAscent;
@@ -4904,7 +4904,7 @@ function DrawMenuTimer()
 		context.fillStyle = '#f8f8f2';
 		context.textAlign = 'center';
 		context.fillText("[clear] ", X + 2 + Width * 0.25, TextYClear);
-		context.fillStyle = TimersActiveOnly ? '#f8f8f2' : '#75715e';
+		context.fillStyle = TimersActiveOnly ? '#f8f8f2' : /* [UAA] */'#5a6073';
 		context.fillText("[active only]", X + 2 + Width * 0.75, TextYClear);
 		if(MouseReleased)
 		{
@@ -5405,7 +5405,7 @@ function DrawSymbolHeaderMenu(context, X, Y, Width)
 	}
 	else
 	{
-		context.fillStyle = '#75715e';
+		/* [UAA] */context.fillStyle = '#5a6073';
 		context.fillText(SymbolStateString, X + 50, TextY);
 	}
 	SpinnerDraw(SymbolSpinnerActive, context, SpinnerLoadButton, X+2, Y,  FontHeight, FontHeight );
@@ -7583,7 +7583,7 @@ function DrawToolTip(StringArray, Canvas, x, y)
 		x = CanvasRect.width - nMaxWidth;
 	}
 
-	context.fillStyle = '#1e1f1c';
+	/* [UAA] */context.fillStyle = nBackColors[0];
 	context.fillRect(x-1, y, nMaxWidth+2, nHeight);
 	context.fillStyle = '#f8f8f2';
 
@@ -7628,7 +7628,7 @@ function DrawPlotf(Canvas)
 	var x = 0;
 	var y = 0;
 
-	context.fillStyle = '#1e1f1c';
+	/* [UAA] */context.fillStyle = nBackColors[0];
 	context.fillRect(x-1, y, nMaxWidth+2, nHeight);
 	context.fillStyle = '#f8f8f2';
 

@@ -7,7 +7,8 @@ const char g_MicroProfileHtml_begin_0[] =
 "<title>MicroProfile Capture</title>\n"
 "<style>\n"
 "/* about css: http://bit.ly/1eMQ42U */\n"
-"body {margin: 0px;padding: 0px; font: 14px Consolas, Monaco, monospace;background-color:#272822; color:#f8f8f2;overflow:hidden;}\n"
+"/* [UAA] - Background changed to match editor purple theme */\n"
+"body {margin: 0px;padding: 0px; font: 14px Consolas, Monaco, monospace;background-color:#1c212b; color:#f8f8f2;overflow:hidden;}\n"
 "ul {list-style-type: none;margin: 0;padding: 0;}\n"
 "li{display: inline; float:left;border:5px; position:relative;text-align:center;}\n"
 "a {\n"
@@ -21,8 +22,9 @@ const char g_MicroProfileHtml_begin_0[] =
 "    color: #66d9ef;\n"
 "    background-color: transparent;\n"
 "}\n"
+"/* [UAA] - Purple theme */\n"
 "a:hover, a:active{\n"
-"	background-color: #3e3d32;\n"
+"	background-color: #2a2d3a;\n"
 "}\n"
 "\n"
 "ul ul {\n"
@@ -40,13 +42,14 @@ const char g_MicroProfileHtml_begin_0[] =
 "li li a{ display:block;float:none;text-align:left;word-break: keep-all;white-space: nowrap;}\n"
 "#nav li:hover div {margin-left:0;}\n"
 ".dropzone {display:flex;justify-content:center;align-items:center;font-size:50px;position: fixed; top: 0; left: 0; z-index: 9999999999; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);transition: visibility 175ms, opacity 175ms;}\n"
-".help {position:absolute;z-index:5;text-align:left;padding:2px;background-color: #1e1f1c; color: #f8f8f2; border: 1px solid #49483E; width:300px;}\n"
-".helpstart {position:absolute;z-index:5;text-align:left;padding:2px;background-color: #1e1f1c; color: #f8f8f2; border: 1px solid #49483E; width:300px;display:none}\n"
+".help {position:absolute;z-index:5;text-align:left;padding:2px;background-color: #171b24; color: #f8f8f2; border: 1px solid #3a3f52; width:300px;}\n"
+".helpstart {position:absolute;z-index:5;text-align:left;padding:2px;background-color: #171b24; color: #f8f8f2; border: 1px solid #3a3f52; width:300px;display:none}\n"
 ".root {z-index:1;position:absolute;top:0px;left:0px;}\n"
-".filterinput0{position:fixed;bottom:10px;left:25px;background-color: #1e1f1c; color: #f8f8f2; border: 1px solid #49483E;}\n"
-".filterinput1{position:fixed;bottom:10px;left:175px;background-color: #1e1f1c; color: #f8f8f2; border: 1px solid #49483E;}\n"
-".filterinputsearchdiv{position:fixed; background-color: #1e1f1c; color: #f8f8f2; border: 1px solid #49483E; display:none;}\n"
-".filterinputsearchdivmenu{position:absolute; background-color: #1e1f1c; color: #f8f8f2; border: 1px solid #49483E; display:none;}\n"
+"/* [UAA] - Purple theme */\n"
+".filterinput0{position:fixed;bottom:10px;left:25px;background-color: #171b24; color: #f8f8f2; border: 1px solid #3a3f52;}\n"
+".filterinput1{position:fixed;bottom:10px;left:175px;background-color: #171b24; color: #f8f8f2; border: 1px solid #3a3f52;}\n"
+".filterinputsearchdiv{position:fixed; background-color: #171b24; color: #f8f8f2; border: 1px solid #3a3f52; display:none;}\n"
+".filterinputsearchdivmenu{position:absolute; background-color: #171b24; color: #f8f8f2; border: 1px solid #3a3f52; display:none;}\n"
 ".filterinputsearch{width:100px;}\n"
 ".filtersearchdiv{position:fixed;top:71px;right:75px; display:block;}\n"
 ".filterinputsearch2{width:100px; display:none}\n"
@@ -62,8 +65,8 @@ const char g_MicroProfileHtml_begin_0[] =
 "</div>\n"
 "<div class=\"filterinputsearchdiv\" id=\"FilterInputDiv\">Filter<br><input type=\"text\" id=\"FilterInput\" class=\"filterinputsearch\"></div>\n"
 "<div class=\"filterinputsearchdivmenu\" id=\"FilterInputMenuDiv\">Filter<br><input type=\"text\" id=\"FilterInputMenu\" class=\"filterinputsearch\"></div>\n"
-"<canvas id=\"History\" height=\"70\" style=\"background-color:#272822;margin:0px;padding:0px;\"></canvas>\n"
-"<canvas id=\"DetailedView\" height=\"200\" style=\"background-color:#272822;margin:0px;padding:0px;\"></canvas>\n"
+"<canvas id=\"History\" height=\"70\" style=\"background-color:#1c212b;margin:0px;padding:0px;\"></canvas>\n"
+"<canvas id=\"DetailedView\" height=\"200\" style=\"background-color:#1c212b;margin:0px;padding:0px;\"></canvas>\n"
 "<canvas id=\"CanvasMenu\" style=\"pointer-events:none;position:absolute;top:0;left:0;margin:0px;padding:0px;zIndex:1\" height=\"500\" width=\"500\"></canvas>\n"
 "<div class=\"help\" id=\"divFrameInfo\" style=\"display:none;left:20px;top:300px;width:auto;\"></div>\n"
 "<div class=\"helpstart\" id=\"helpwindow\" style=\"left:20px;top:20px\">\n"
@@ -472,9 +475,11 @@ const char g_MicroProfileHtml_end_0[] =
 "let nModDown = 0;\n"
 "let g_MSG = \'no\';\n"
 "let nDrawCount = 0;\n"
-"let nBackColors = [\'#1e1f1c\', \'#272822\' ];\n"
-"let nBackColorsDark = [\'#141512\', \'#1e1f1c\' ];\n"
-"let nBackColorOffset = \'#3e3d32\';\n"
+"/* [UAA] - Purple theme */\n"
+"let nBackColors = [\'#171b24\', \'#1c212b\' ];\n"
+"let nBackColorsDark = [\'#111520\', \'#171b24\' ];\n"
+"let nBackColorOffset = \'#2a2d3a\';\n"
+"\n"
 "const CSwitchColors =[\"#EAAC76\",\"#8CE48B\",\"#C4D688\",\"#9DD8AF\",\"#D7B6DA\",\"#DBDA61\",\"#8AD5E1\",\"#57E5C4\"];//generated by http://tools.medialab.sciences-po.fr/iwanthue/index.php\n"
 "let CSwitchHeight = 5;\n"
 "let FRAME_HISTORY_COLOR_CPU = \'#fd971f\';\n"
@@ -1772,12 +1777,12 @@ const char g_MicroProfileHtml_end_0[] =
 "		S.TimerInfo[j].SumExcl = SumExcl;\n"
 "		S.TimerInfo[j].Max  = Max;\n"
 "		S.TimerInfo[j].MaxExcl = MaxExcl;\n"
-"		S.TimerInfo[j].Average = Average;\n"
-"		S.T";
+"		S.TimerInfo";
 
 const size_t g_MicroProfileHtml_end_0_size = sizeof(g_MicroProfileHtml_end_0);
 const char g_MicroProfileHtml_end_1[] =
-"imerInfo[j].AverageExcl = AverageExcl;\n"
+"[j].Average = Average;\n"
+"		S.TimerInfo[j].AverageExcl = AverageExcl;\n"
 "		S.TimerInfo[j].FrameAverage = FrameAverage;\n"
 "		S.TimerInfo[j].FrameAverageExcl = FrameAverageExcl;\n"
 "		S.TimerInfo[j].FrameCallAverage = FrameCallAverage;\n"
@@ -2174,8 +2179,8 @@ const char g_MicroProfileHtml_end_1[] =
 "\n"
 "	{\n"
 "		var fH = fHeight - fHeightScale * TargetTime;\n"
-"		context.fillStyle = \'#75715e\';\n"
-"		context.strokeStyle = \'#75715e\';		context.beginPath();\n"
+"		context.fillStyle = /* [UAA] - Purple theme */\'#5a6073\';\n"
+"		context.strokeStyle = /* [UAA] - Purple theme */\'#5a6073\';		context.beginPath();\n"
 "		context.moveTo(0, fH);\n"
 "		context.lineTo(nWidth, fH);\n"
 "		// context.closePath();\n"
@@ -2257,7 +2262,7 @@ const char g_MicroProfileHtml_end_1[] =
 "		context.fillStyle = nBackColors[nColorIndex];\n"
 "		context.fillRect(X, 0, W+2, fHeight);\n"
 "		nColorIndex = 1 - nColorIndex;\n"
-"		context.fillStyle = \'#75715e\'\n"
+"		context.fillStyle = /* [UAA] - Purple theme */\'#5a6073\'\n"
 "		context.fillText(HeaderString, X + W * 0.5, 10);\n"
 "		context.fillText(HeaderString, X + W * 0.5, nHeight - 10);\n"
 "		f = fNext;\n"
@@ -2265,7 +2270,7 @@ const char g_MicroProfileHtml_end_1[] =
 "	context.textAlign = \'left\';\n"
 "	var fScaleX = nWidth / fDetailedRange;\n"
 "	context.globalAlpha = 0.5;\n"
-"	context.strokeStyle = \'#49483E\';\n"
+"	context.strokeStyle = /* [UAA] - Purple theme */\'#3a3f52\';\n"
 "	context.beginPath();\n"
 "	for(var i = 0; i < S.Frames.length; i++)\n"
 "	{\n"
@@ -2339,9 +2344,9 @@ const char g_MicroProfileHtml_end_1[] =
 "	{\n"
 "		x -= nMaxWidth;\n"
 "	}\n"
-"	context.fillStyle = \'#1e1f1c\';\n"
+"	context.fillStyle = /* [UAA] */ nBackColors[0];\n"
 "	context.fillRect(x-1, y, nMaxWidth+2, nHeight);\n"
-"	context.strokeStyle = \'#49483E\';\n"
+"	context.strokeStyle = /* [UAA] - Purple theme */\'#3a3f52\';\n"
 "	context.strokeRect(x-1, y, nMaxWidth+2, nHeight);\n"
 "	context.fillStyle = \'#f8f8f2\';\n"
 "\n"
@@ -2937,16 +2942,16 @@ const char g_MicroProfileHtml_end_1[] =
 "		X = NameWidth + XBase;\n"
 "\n"
 "		nColorIndex = 1-nColorIndex;\n"
-"		bMouseIn = DetailedViewMouseY >= Y && DetailedViewMouseY < Y + BoxHeight;\n"
+"		bMouseIn = DetailedVie";
+
+const size_t g_MicroProfileHtml_end_1_size = sizeof(g_MicroProfileHtml_end_1);
+const char g_MicroProfileHtml_end_2[] =
+"wMouseY >= Y && DetailedViewMouseY < Y + BoxHeight;\n"
 "		if(bMouseIn)\n"
 "		{\n"
 "			nHoverToken = timerid;\n"
 "		}\n"
-"		context.fillStyle = bMouseIn ? nBackColorOffset : nBackColors[nColorInde";
-
-const size_t g_MicroProfileHtml_end_1_size = sizeof(g_MicroProfileHtml_end_1);
-const char g_MicroProfileHtml_end_2[] =
-"x];\n"
+"		context.fillStyle = bMouseIn ? nBackColorOffset : nBackColors[nColorIndex];\n"
 "		context.fillRect(0, Y, Width, FontHeight+2);\n"
 "\n"
 "		DrawTimer(Average,  Color);\n"
@@ -3753,8 +3758,8 @@ const char g_MicroProfileHtml_end_2[] =
 "function DrawDetailedViewLargeHeader(context, Text, Y)\n"
 "{\n"
 "	context.textAlign = \"left\";\n"
-"	context.fillStyle = \"#75715e\";\n"
-"	context.strokeStyle = \"#75715e\";\n"
+"	context.fillStyle = /* [UAA] */ \"#5a6073\";\n"
+"	context.strokeStyle = /* [UAA] */ \"#5a6073\";\n"
 "	context.textBaseline = \"top\";\n"
 "	context.font = FontLarge;\n"
 "	context.beginPath();\n"
@@ -3804,7 +3809,7 @@ const char g_MicroProfileHtml_end_2[] =
 "	let nHoverColor = \'#\' + nHoverHigh + nHoverHigh + nHoverHigh;\n"
 "	let nHoverColorIndex;\n"
 "\n"
-"	context.fillStyle = \'#1e1f1c\';\n"
+"	context.fillStyle = /* [UAA] */ nBackColors[0];\n"
 "	context.font = Font;\n"
 "	// context.textBaseline = \'alphabetic\';\n"
 "\n"
@@ -4077,7 +4082,7 @@ const char g_MicroProfileHtml_end_2[] =
 "					if(!bDrawEnabled)\n"
 "					{\n"
 "						context.globalAlpha = 0.3;\n"
-"						context.fillStyle = \'#75715e\';\n"
+"						context.fillStyle = /* [UAA] - Purple theme */\'#5a6073\';\n"
 "						context.fillRect(0, fOffsetY+2, nWidth, Active ? LogHeight2 + LogHeight + Padding : BoxHeight);\n"
 "						context.globalAlpha = 1.0;\n"
 "					}\n"
@@ -4172,15 +4177,15 @@ const char g_MicroProfileHtml_end_2[] =
 "												RangeCpuNext.Off = bSecond ? fDetailedOffsetSecond : 0;\n"
 "												RangeCpuNext.Begin = TimeBegin;\n"
 "												RangeCpuNext.End = TimeEnd;\n"
-"												RangeCpuNext.Thread = nLog;\n"
-"												RangeCpuNext.Off = XOffset;\n"
-"												if(TreeLevel.CpuDuration && TreeLevel.CpuDuration[j]) // detect if its a gpu marker, with embedded cpu ticks.\n"
-"												{\n"
-"													RangeGpuNext.Be";
+"		";
 
 const size_t g_MicroProfileHtml_end_2_size = sizeof(g_MicroProfileHtml_end_2);
 const char g_MicroProfileHtml_end_3[] =
-"gin = RangeCpuNext.Begin;\n"
+"										RangeCpuNext.Thread = nLog;\n"
+"												RangeCpuNext.Off = XOffset;\n"
+"												if(TreeLevel.CpuDuration && TreeLevel.CpuDuration[j]) // detect if its a gpu marker, with embedded cpu ticks.\n"
+"												{\n"
+"													RangeGpuNext.Begin = RangeCpuNext.Begin;\n"
 "													RangeGpuNext.End = RangeCpuNext.End;\n"
 "													RangeGpuNext.Thread = nLog;\n"
 "													RangeGpuNext.Off = XOffset;\n"
@@ -4447,7 +4452,7 @@ const char g_MicroProfileHtml_end_3[] =
 "			{\n"
 "				let width = str.length * FontWidth;\n"
 "				context.globalAlpha = 0.5;\n"
-"				context.fillStyle = \'#75715e\';\n"
+"				context.fillStyle = /* [UAA] - Purple theme */\'#5a6073\';\n"
 "				context.fillRect(X, Y-FontHeight + 2, width, FontHeight);\n"
 "				context.globalAlpha = 1.0;\n"
 "				context.fillStyle = \'#f8f8f2\';\n"
@@ -4953,8 +4958,8 @@ const char g_MicroProfileHtml_end_3[] =
 "\n"
 "	}\n"
 "	context.globalAlpha = 1;\n"
-"	context.fillStyle = \'#75715e\';\n"
-"	context.strokeStyle = \'#75715e\';	context.textAlign=\'right\';\n"
+"	context.fillStyle = /* [UAA] - Purple theme */\'#5a6073\';\n"
+"	context.strokeStyle = /* [UAA] - Purple theme */\'#5a6073\';	context.textAlign=\'right\';\n"
 "	context.fillText(RangeMax + Ext, x+w, y + FontHeight);\n"
 "	for(let m in Parameters.Mark)\n"
 "	{\n"
@@ -5514,7 +5519,11 @@ const char g_MicroProfileHtml_end_3[] =
 "		else if(Mode == ModeCounters)\n"
 "		{\n"
 "			DrawCounterView();\n"
-"			DrawHoverToolTip();\n"
+"			DrawH";
+
+const size_t g_MicroProfileHtml_end_3_size = sizeof(g_MicroProfileHtml_end_3);
+const char g_MicroProfileHtml_end_4[] =
+"overToolTip();\n"
 "		}\n"
 "	}\n"
 "	DrawDetailedFrameHistory();\n"
@@ -5532,11 +5541,7 @@ const char g_MicroProfileHtml_end_3[] =
 "		let ProfileDrawEnd = new Date();\n"
 "		let DrawTime = ProfileDrawEnd - ProfileDrawStart;\n"
 "		let Delta = ProfileDrawStart - ProfileDrawStartLast;\n"
-"		let Draw2";
-
-const size_t g_MicroProfileHtml_end_3_size = sizeof(g_MicroProfileHtml_end_3);
-const char g_MicroProfileHtml_end_4[] =
-"Draw = ProfileDrawStart - ProfileDrawEndLast;\n"
+"		let Draw2Draw = ProfileDrawStart - ProfileDrawEndLast;\n"
 "\n"
 "		if(ProfileMode != 3)\n"
 "		{\n"
@@ -5666,7 +5671,7 @@ const char g_MicroProfileHtml_end_4[] =
 "		{\n"
 "			let w = context.measureText(Item.name).width + 4;\n"
 "			let MouseIn = MouseInY && GlobalMouseX >= X && GlobalMouseX < X + w;\n"
-"			let color = MouseIn ? nBackColors[1] : \"#1e1f1c\";\n"
+"			let color = MouseIn ? nBackColors[1] : /* [UAA] */ nBackColors[0];\n"
 "			Item.x = X;\n"
 "			Item.y = Y + MenuBoxHeight;\n"
 "			if(MouseIn)\n"
@@ -5884,7 +5889,7 @@ const char g_MicroProfileHtml_end_4[] =
 "\n"
 "function DrawMenuSeparator(context, X, Y, W, Height)\n"
 "{\n"
-"	context.fillStyle = \'#75715e\';\n"
+"	context.fillStyle = /* [UAA] - Purple theme */\'#5a6073\';\n"
 "	context.fillRect(X-2, Y, W+2, Height);\n"
 "}\n"
 "\n"
@@ -5976,7 +5981,7 @@ const char g_MicroProfileHtml_end_4[] =
 "		{\n"
 "			if(Y > YStart)\n"
 "			{\n"
-"				let ParentColor = \'#75715e\';\n"
+"				let ParentColor = /* [UAA] - Purple theme */\'#5a6073\';\n"
 "				let E =	IsThreadActive(Name);\n"
 "				let AutoHidden = S.ThreadLogAutoHidden[i];\n"
 "				bMouseIn = GlobalMouseY >= Y && GlobalMouseY < Y + MenuBoxHeight && !MouseTaken;\n"
@@ -6134,7 +6139,7 @@ const char g_MicroProfileHtml_end_4[] =
 "		{\n"
 "			if(Y > YStart)\n"
 "			{\n"
-"				var ParentColor = \'#75715e\';\n"
+"				var ParentColor = /* [UAA] - Purple theme */\'#5a6073\';\n"
 "				let E =	!GroupsDisabled[Name];\n"
 "				bMouseIn = GlobalMouseY >= Y && GlobalMouseY < Y + MenuBoxHeight && !MouseTaken;\n"
 "				bgcolor = bMouseIn ? nBackColorOffset : nBackColors[nColorIndex];\n"
@@ -6862,7 +6867,11 @@ const char g_MicroProfileHtml_end_4[] =
 "	}\n"
 "}\n"
 "\n"
-"function SetFilterInput(group, timer)\n"
+"function Set";
+
+const size_t g_MicroProfileHtml_end_4_size = sizeof(g_MicroProfileHtml_end_4);
+const char g_MicroProfileHtml_end_5[] =
+"FilterInput(group, timer)\n"
 "{\n"
 "	FilterInputGroupString = group;\n"
 "	FilterInputTimerString = timer;\n"
@@ -6885,11 +6894,7 @@ const char g_MicroProfileHtml_end_4[] =
 "	var ActiveElement = -1;\n"
 "	for(var i = 0; i < FilterInputArray.length; ++i)\n"
 "	{\n"
-"		if(FilterInputArr";
-
-const size_t g_MicroProfileHtml_end_4_size = sizeof(g_MicroProfileHtml_end_4);
-const char g_MicroProfileHtml_end_5[] =
-"ay[i] == document.activeElement)\n"
+"		if(FilterInputArray[i] == document.activeElement)\n"
 "		{\n"
 "			ActiveElement = i;\n"
 "		}\n"
@@ -8309,7 +8314,11 @@ const char g_MicroProfileHtml_end_5[] =
 "	}\n"
 "}\n"
 "\n"
-"function StringHash(s) //note: matching code in microprofile.cpp: uint32_t MicroProfileStringHash(const char* pString)\n"
+"function StringHash(s) //note: matching code in mic";
+
+const size_t g_MicroProfileHtml_end_5_size = sizeof(g_MicroProfileHtml_end_5);
+const char g_MicroProfileHtml_end_6[] =
+"roprofile.cpp: uint32_t MicroProfileStringHash(const char* pString)\n"
 "{\n"
 "	let h = 0xfeedba3e;\n"
 "	for(let i = 0; i < s.length; ++i)\n"
@@ -8330,11 +8339,7 @@ const char g_MicroProfileHtml_end_5[] =
 "function ColorFromString(Name, S, L)\n"
 "{\n"
 "	let H = StringColorIndex(Name);\n"
-"	return \"hs";
-
-const size_t g_MicroProfileHtml_end_5_size = sizeof(g_MicroProfileHtml_end_5);
-const char g_MicroProfileHtml_end_6[] =
-"l(\" + H + \",\" + S + \"%, \" + L+ \"%)\";\n"
+"	return \"hsl(\" + H + \",\" + S + \"%, \" + L+ \"%)\";\n"
 "}\n"
 "function LerpColor(v)\n"
 "{\n"
@@ -9248,7 +9253,7 @@ const char g_MicroProfileHtmlLive_begin_0[] =
 "\n"
 "<style>\n"
 "/* about css: http://bit.ly/1eMQ42U */\n"
-"body {margin: 0px;padding: 0px; font: 14px Consolas, Monaco, monospace;background-color:#272822; color:#f8f8f2;overflow:hidden;}\n"
+"body {margin: 0px;padding: 0px; font: 14px Consolas, Monaco, monospace;/* [UAA] */background-color:#1c212b; color:#f8f8f2;overflow:hidden;}\n"
 "ul {list-style-type: none;margin: 0;padding: 0;}\n"
 "li{display: inline; float:left;border:5px; position:relative;text-align:center;}\n"
 "a {\n"
@@ -9263,7 +9268,7 @@ const char g_MicroProfileHtmlLive_begin_0[] =
 "    background-color: transparent;\n"
 "}\n"
 "a:hover, a:active{\n"
-"	background-color: #3e3d32;\n"
+"	/* [UAA] */background-color: #2a2d3a;\n"
 "}\n"
 "\n"
 "ul ul {\n"
@@ -9281,10 +9286,10 @@ const char g_MicroProfileHtmlLive_begin_0[] =
 "li li a{ display:block;float:none;width:100%;text-align:left;}\n"
 "#nav li:hover div {margin-left:0;}\n"
 ".dropzone {display:flex;justify-content:center;align-items:center;font-size:50px;position: fixed; top: 0; left: 0; z-index: 9999999999; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);transition: visibility 175ms, opacity 175ms;}\n"
-".help {position:absolute;z-index:5;text-align:left;padding:2px;margin-left:-999em;background-color: #1e1f1c; color: #f8f8f2; border: 1px solid #49483E; width:300px;}\n"
-".helpstart {position:absolute;z-index:5;text-align:left;padding:2px;background-color: #1e1f1c; color: #f8f8f2; border: 1px solid #49483E; width:300px;display:none}\n"
+".help {position:absolute;z-index:5;text-align:left;padding:2px;margin-left:-999em;/* [UAA] */background-color: #171b24; color: #f8f8f2; border: 1px solid #3a3f52; width:300px;}\n"
+".helpstart {position:absolute;z-index:5;text-align:left;padding:2px;/* [UAA] */background-color: #171b24; color: #f8f8f2; border: 1px solid #3a3f52; width:300px;display:none}\n"
 ".root {z-index:1;position:absolute;top:0px;left:0px;}\n"
-".filterinputsearchdiv{position:fixed; background-color: #1e1f1c; color: #f8f8f2; border: 1px solid #49483E; display:none;}\n"
+".filterinputsearchdiv{position:fixed; /* [UAA] */background-color: #171b24; color: #f8f8f2; border: 1px solid #3a3f52; display:none;}\n"
 ".filterinputsearch{width:100px;}\n"
 "  #popup-overlay {\n"
 "    display: none;\n"
@@ -9298,10 +9303,10 @@ const char g_MicroProfileHtmlLive_begin_0[] =
 "  }\n"
 "\n"
 "  #popup-box {\n"
-"    background: #1e1f1c;\n"
+"    /* [UAA] */background: #171b24;\n"
 "    color: #f8f8f2;\n"
 "    padding: 20px 30px;\n"
-"    border: 1px solid #49483E;\n"
+"    /* [UAA] */border: 1px solid #3a3f52;\n"
 "    border-radius: 8px;\n"
 "    box-shadow: 0 0 20px rgba(0,0,0,0.3);\n"
 "    min-width: 320px;\n"
@@ -9451,9 +9456,9 @@ const char g_MicroProfileHtmlLive_begin_0[] =
 "\n"
 "var nWidth = CanvasDetailedView.width;\n"
 "var nHeight = CanvasDetailedView.height;\n"
-"var nBackColors = [\'#1e1f1c\', \'#272822\' ];\n"
-"var nBackColorsDark = [\'#141512\', \'#1e1f1c\' ];\n"
-"var nBackColorOffset = \'#3e3d32\';\n"
+"/* [UAA] - Purple theme */var nBackColors = [\'#171b24\', \'#1c212b\' ];\n"
+"/* [UAA] - Purple theme */var nBackColorsDark = [\'#111520\', \'#171b24\' ];\n"
+"/* [UAA] */var nBackColorOffset = \'#2a2d3a\';\n"
 "const FontHeight = 12;\n"
 "const FontHeightLarge = 14;\n"
 "const FontHeightLarger = 22;\n"
@@ -10443,7 +10448,7 @@ const char g_MicroProfileHtmlLive_begin_0[] =
 "	context.fillStyle = \'#ffffff\';\n"
 "	context.fillText(Title, w / 2.0, FontHeight);\n"
 "	context.textAlign = \'left\';\n"
-"	context.fillStyle = \'#75715e\';\n"
+"	/* [UAA] */context.fillStyle = \'#5a6073\';\n"
 "	var BaseY = 20;\n"
 "	if(SubIndex == X7BarFirstView)\n"
 "	{\n"
@@ -10499,7 +10504,7 @@ const char g_MicroProfileHtmlLive_begin_0[] =
 "			context.textAlign = \'left\';\n"
 "			context.textBaseline = \'middle\';\n"
 "			var m = context.measureText(BarNames[i]);\n"
-"			context.fillStyle = \'#1e1f1c\';\n"
+"			/* [UAA] */context.fillStyle = nBackColors[0];\n"
 "			context.fillText(BarNames[i], -1, -1);\n"
 "			context.fillStyle = \'#f8f8f2\';\n"
 "			context.fillText(BarNames[i], 0, 0);\n"
@@ -10572,17 +10577,17 @@ const char g_MicroProfileHtmlLive_begin_0[] =
 "}\n"
 "\n"
 "\n"
-"function DrawTableView(View, LocalMouseX, LocalMouseY, SubIndex)\n"
+"function DrawTableView(View, LocalMouseX, Loc";
+
+const size_t g_MicroProfileHtmlLive_begin_0_size = sizeof(g_MicroProfileHtmlLive_begin_0);
+const char g_MicroProfileHtmlLive_begin_1[] =
+"alMouseY, SubIndex)\n"
 "{\n"
 "	ProfileEnter(\"DrawTableView\");\n"
 "	let Canvas = View.Canvas[View.BackBuffer];\n"
 "	let context = Canvas.getContext(\'2d\');\n"
 "	let Height = BoxHeight;\n"
-"	let";
-
-const size_t g_MicroProfileHtmlLive_begin_0_size = sizeof(g_MicroProfileHtmlLive_begin_0);
-const char g_MicroProfileHtmlLive_begin_1[] =
-" Width = nWidth;\n"
+"	let Width = nWidth;\n"
 "	let Y = Height;\n"
 "	let XBase = 0;\n"
 "	let nColorIndex = 0;\n"
@@ -11214,7 +11219,7 @@ const char g_MicroProfileHtmlLive_begin_1[] =
 "				context.fill();\n"
 "\n"
 "			}\n"
-"			context.fillStyle = \'#75715e\';\n"
+"			/* [UAA] */context.fillStyle = \'#5a6073\';\n"
 "			context.textAlign=\'right\';\n"
 "			context.fillText(\'100%\', nWidth, hstart + FontHeight);\n"
 "			context.textAlign=\'left\';\n"
@@ -11309,7 +11314,7 @@ const char g_MicroProfileHtmlLive_begin_1[] =
 "							let Y = TimerState.tooltipysoft;\n"
 "							let wtext = context.measureText(tooltipstring, XPos, Y).width;\n"
 "							let X = Math.max(0, XPos - wtext);\n"
-"							context.fillStyle = \'#1e1f1c\';\n"
+"							/* [UAA] */context.fillStyle = nBackColors[0];\n"
 "							context.fillRect(X - 1, Y-1 , wtext+2, BoxHeight+2);\n"
 "							context.fillStyle = \'#f8f8f2\';\n"
 "							context.textAlign = \'right\';\n"
@@ -11386,7 +11391,7 @@ const char g_MicroProfileHtmlLive_begin_1[] =
 "					context.fill();\n"
 "				}\n"
 "				context.globalAlpha = 1;\n"
-"				context.fillStyle = \'#75715e\';\n"
+"				/* [UAA] */context.fillStyle = \'#5a6073\';\n"
 "				context.textAlign=\'right\';\n"
 "				context.fillText(FormatTimeText(Reference, T), nWidth, hstart + FontHeight);\n"
 "				context.fillText(\'100%\', nWidth, hstart + gh-2);\n"
@@ -11441,8 +11446,8 @@ const char g_MicroProfileHtmlLive_begin_1[] =
 "function DrawGraphViewLargeHeader(context, Text, Y, TextOffset)\n"
 "{\n"
 "	context.textAlign = \"left\";\n"
-"	context.fillStyle = \"#75715e\";\n"
-"	context.strokeStyle = \"#75715e\";\n"
+"	/* [UAA] */context.fillStyle = \"#5a6073\";\n"
+"	/* [UAA] */context.strokeStyle = \"#5a6073\";\n"
 "	context.textBaseline = \"top\";\n"
 "	context.font = FontLarger;\n"
 "	context.beginPath();\n"
@@ -11600,7 +11605,7 @@ const char g_MicroProfileHtmlLive_begin_1[] =
 "						let str = \'\' + FormatTimeText(Time[index], T);\n"
 "						let w = context.measureText(str, XPos, Y).width;\n"
 "						let X = Math.max(0, XPos - w);\n"
-"						context.fillStyle = \'#1e1f1c\';\n"
+"						/* [UAA] */context.fillStyle = nBackColors[0];\n"
 "						context.fillRect(X - 1, Y-1 , w+2, BoxHeight+2);\n"
 "						context.fillStyle = \'#f8f8f2\';\n"
 "						context.textAlign = \'right\';\n"
@@ -11686,7 +11691,7 @@ const char g_MicroProfileHtmlLive_begin_1[] =
 "\n"
 "\n"
 "					context.globalAlpha = 1;\n"
-"					context.fillStyle = \'#75715e\';\n"
+"					/* [UAA] */context.fillStyle = \'#5a6073\';\n"
 "					context.textAlign=\'right\';\n"
 "					context.fillText(FormatTimeText(Reference, T), nWidth, hstart + FontHeight);\n"
 "					{\n"
@@ -11712,7 +11717,7 @@ const char g_MicroProfileHtmlLive_begin_1[] =
 "						let str = \'\' + FormatTimeText(Value, T);\n"
 "						let X = nWidth;\n"
 "						let w = context.measureText(str, X, Y).width;\n"
-"						context.fillStyle = \'#1e1f1c\';\n"
+"						/* [UAA] */context.fillStyle = nBackColors[0];\n"
 "						let a = context.globalAlpha;\n"
 "						context.globalAlpha = 0.3;\n"
 "						context.fillRect(X-w, Y-1-FontHeight , w+2, BoxHeight+2);\n"
@@ -11871,7 +11876,11 @@ const char g_MicroProfileHtmlLive_begin_1[] =
 "	{\n"
 "		var idx0 = Math.ceil(FRAME_COUNT * MouseDragActiveXStart / nWidth);\n"
 "		var idx1 = Math.floor(FRAME_COUNT * MouseDragActiveXEnd / nWidth);\n"
-"		idx0 = Clamp(idx0, 0, FRAME_COUNT-1);\n"
+"		i";
+
+const size_t g_MicroProfileHtmlLive_begin_1_size = sizeof(g_MicroProfileHtmlLive_begin_1);
+const char g_MicroProfileHtmlLive_begin_2[] =
+"dx0 = Clamp(idx0, 0, FRAME_COUNT-1);\n"
 "		idx1 = Clamp(idx1, 0, FRAME_COUNT-1);\n"
 "		id0 = FrameData.Ids[idx0];\n"
 "		id1 = FrameData.Ids[idx1];\n"
@@ -11882,11 +11891,7 @@ const char g_MicroProfileHtmlLive_begin_1[] =
 "	for(var i = 0; i < FRAME_COUNT; i++)\n"
 "	{\n"
 "		var fMs = FrameData.Time[i];\n"
-"		var fPrc = (fMs - GreenTime) * L";
-
-const size_t g_MicroProfileHtmlLive_begin_1_size = sizeof(g_MicroProfileHtmlLive_begin_1);
-const char g_MicroProfileHtmlLive_begin_2[] =
-"erpDist;\n"
+"		var fPrc = (fMs - GreenTime) * LerpDist;\n"
 "		fPrc = Clamp(fPrc, 0, 1);\n"
 "		var color = LerpColor(fPrc);\n"
 "		var fid = FrameData.Ids[i];\n"
@@ -11919,8 +11924,8 @@ const char g_MicroProfileHtmlLive_begin_2[] =
 "\n"
 "\n"
 "	var fH = fHeight - fHeightScale * Settings.TargetTime;\n"
-"	context.fillStyle = \'#75715e\';\n"
-"	context.strokeStyle = \'#75715e\';	context.beginPath();\n"
+"	/* [UAA] */context.fillStyle = \'#5a6073\';\n"
+"	/* [UAA] */context.strokeStyle = \'#5a6073\';	context.beginPath();\n"
 "	context.moveTo(0, fH);\n"
 "	context.lineTo(nWidth, fH);\n"
 "	// context.closePath();\n"
@@ -12119,7 +12124,7 @@ const char g_MicroProfileHtmlLive_begin_2[] =
 "				let MenuText = \">\";\n"
 "				let w2 = 2 + context.measureText(MenuText).width;\n"
 "				let bMouseInside = MouseInside(X, Y, w2, 4 + FontHeight);\n"
-"				context.fillStyle = bMouseInside || (SubMenuGraphSettings == SubMenuActive && SubMenuGraphSettingsIndex == NumGraphs) ? nBackColors[1] : \'#1e1f1c\';\n"
+"				context.fillStyle = bMouseInside || (SubMenuGraphSettings == SubMenuActive && SubMenuGraphSettingsIndex == NumGraphs) ? nBackColors[1] : /* [UAA] */ nBackColors[0];\n"
 "				context.fillRect(X, Y, w2, 4 + FontHeight);\n"
 "				context.fillStyle = \'#ffffff\';\n"
 "				context.fillText(MenuText, X, Y + FontHeight);\n"
@@ -12157,7 +12162,7 @@ const char g_MicroProfileHtmlLive_begin_2[] =
 "	var Y = nHeight - 30;\n"
 "	MouseInCaptureButton = MouseInside(X, Y, w, 4 + FontHeight);\n"
 "	context.textAlign = \'center\';\n"
-"	context.fillStyle = MouseInCaptureButton ? nBackColors[1] : \'#1e1f1c\';\n"
+"	context.fillStyle = MouseInCaptureButton ? nBackColors[1] : /* [UAA] */ nBackColors[0];\n"
 "	context.fillRect(X, Y, w, 4 + FontHeight);\n"
 "	context.fillStyle = \'#f8f8f2\';\n"
 "	context.fillText(CaptureText, XCenter, Y + FontHeight);\n"
@@ -12168,7 +12173,7 @@ const char g_MicroProfileHtmlLive_begin_2[] =
 "	var MenuText = \"^\";\n"
 "	var w2 = 10 + context.measureText(MenuText).width;\n"
 "	var bMouseInCaptureMenu = MouseInside(X, Y, w2, 4 + FontHeight);\n"
-"	context.fillStyle = bMouseInCaptureMenu ? nBackColors[1] : \'#1e1f1c\';\n"
+"	context.fillStyle = bMouseInCaptureMenu ? nBackColors[1] : /* [UAA] */ nBackColors[0];\n"
 "	context.fillRect(X, Y, w2, 4 + FontHeight);\n"
 "\n"
 "	context.fillStyle = \'#ffffff\';\n"
@@ -12179,7 +12184,7 @@ const char g_MicroProfileHtmlLive_begin_2[] =
 "	{\n"
 "		let text = FormatTime(CaptureTriggerDelta);\n"
 "		let w = 10 + context.measureText(\"text\").width;\n"
-"		context.fillStyle = \'#1e1f1c\';\n"
+"		/* [UAA] */context.fillStyle = nBackColors[0];\n"
 "		context.fillRect(X1, Y, w, 4 + FontHeight);\n"
 "		context.fillStyle = \'#ffffff\';\n"
 "		context.fillText(text, X1 + w*0.5, Y + FontHeight);\n"
@@ -12195,7 +12200,7 @@ const char g_MicroProfileHtmlLive_begin_2[] =
 "		let Threshold = FormatTime(Settings.AutoCaptureTheshold);\n"
 "		let str = \"Autocapture \" + AutoStatus + \" Source:\'\" + Source + \"\' Threshold:\" + Threshold + \"ms Repeat=\" + (Pending?Settings.AutoCaptureRepeat:AutoCaptureEnabled);\n"
 "		let w = 10 + context.measureText(str).width;\n"
-"		context.fillStyle = \'#1e1f1c\';\n"
+"		/* [UAA] */context.fillStyle = nBackColors[0];\n"
 "		context.fillRect(X1, Y, w, 4 + FontHeight);\n"
 "		context.fillStyle = \'#ffffff\';\n"
 "		context.fillText(str, X1 + w*0.5, Y + FontHeight);\n"
@@ -12523,7 +12528,7 @@ const char g_MicroProfileHtmlLive_begin_2[] =
 "		{\n"
 "			var w = context.measureText(Item.name).width + 4;\n"
 "			var MouseIn = MouseInY && MouseX >= X && MouseX < X + w;\n"
-"			var color = MouseIn ? nBackColors[1] : \"#1e1f1c\";\n"
+"			var color = MouseIn ? nBackColors[1] : /* [UAA] */ nBackColors[0];\n"
 "			Item.x = X;\n"
 "			Item.y = Y + MenuBoxHeight;\n"
 "			if(MouseIn)\n"
@@ -13348,7 +13353,11 @@ const char g_MicroProfileHtmlLive_begin_2[] =
 "	let v;\n"
 "	if(Type == \'int\')\n"
 "	{\n"
-"		let newValue = prompt(\'\' + Title, \'\' + Value);\n"
+"		let newValue = ";
+
+const size_t g_MicroProfileHtmlLive_begin_2_size = sizeof(g_MicroProfileHtmlLive_begin_2);
+const char g_MicroProfileHtmlLive_begin_3[] =
+"prompt(\'\' + Title, \'\' + Value);\n"
 "		v = parseInt(newValue);\n"
 "	}\n"
 "	else if(Type == \'float\')\n"
@@ -13375,11 +13384,7 @@ const char g_MicroProfileHtmlLive_begin_2[] =
 "}\n"
 "function MeasureArray(v, A, f)\n"
 "{\n"
-"	var context = CanvasDetailed";
-
-const size_t g_MicroProfileHtmlLive_begin_2_size = sizeof(g_MicroProfileHtmlLive_begin_2);
-const char g_MicroProfileHtmlLive_begin_3[] =
-"View.getContext(\'2d\');\n"
+"	var context = CanvasDetailedView.getContext(\'2d\');\n"
 "	for(var i = 0; i < A.length; ++i)\n"
 "	{\n"
 "		var s = A[i];\n"
@@ -14098,7 +14103,7 @@ const char g_MicroProfileHtmlLive_begin_3[] =
 "			{\n"
 "				if(Y > YStart)\n"
 "				{\n"
-"					var ParentColor = TimerArray[v.parent].e ? \'#f8f8f2\' : \'#75715e\';\n"
+"					var ParentColor = TimerArray[v.parent].e ? \'#f8f8f2\' : /* [UAA] */\'#5a6073\';\n"
 "					bMouseIn = MouseY >= Y && MouseY < Y + BoxHeight && !MouseTaken;\n"
 "					bgcolor = bMouseIn ? nBackColorOffset : nBackColors[nColorIndex];\n"
 "					TextY = Y+BoxHeight-FontAscent;\n"
@@ -14143,7 +14148,7 @@ const char g_MicroProfileHtmlLive_begin_3[] =
 "		context.fillStyle = \'#f8f8f2\';\n"
 "		context.textAlign = \'center\';\n"
 "		context.fillText(\"[clear] \", X + 2 + Width * 0.25, TextYClear);\n"
-"		context.fillStyle = TimersActiveOnly ? \'#f8f8f2\' : \'#75715e\';\n"
+"		context.fillStyle = TimersActiveOnly ? \'#f8f8f2\' : /* [UAA] */\'#5a6073\';\n"
 "		context.fillText(\"[active only]\", X + 2 + Width * 0.75, TextYClear);\n"
 "		if(MouseReleased)\n"
 "		{\n"
@@ -14644,7 +14649,7 @@ const char g_MicroProfileHtmlLive_begin_3[] =
 "	}\n"
 "	else\n"
 "	{\n"
-"		context.fillStyle = \'#75715e\';\n"
+"		/* [UAA] */context.fillStyle = \'#5a6073\';\n"
 "		context.fillText(SymbolStateString, X + 50, TextY);\n"
 "	}\n"
 "	SpinnerDraw(SymbolSpinnerActive, context, SpinnerLoadButton, X+2, Y,  FontHeight, FontHeight );\n"
@@ -14654,7 +14659,11 @@ const char g_MicroProfileHtmlLive_begin_3[] =
 "\n"
 "function DrawMenuFunctions()\n"
 "{\n"
-"	if(FilterInputValueLast != FilterInput.value)\n"
+"	if(";
+
+const size_t g_MicroProfileHtmlLive_begin_3_size = sizeof(g_MicroProfileHtmlLive_begin_3);
+const char g_MicroProfileHtmlLive_begin_4[] =
+"FilterInputValueLast != FilterInput.value)\n"
 "	{\n"
 "		nOffsetMenuFunctions = 0;\n"
 "		var m = FilterInput.value.trim();\n"
@@ -14672,11 +14681,7 @@ const char g_MicroProfileHtmlLive_begin_3[] =
 "				FunctionQueryPending = m;\n"
 "				if(SymbolState) //wtf?\n"
 "				{\n"
-"					LoadSymbolAnimRestart()";
-
-const size_t g_MicroProfileHtmlLive_begin_3_size = sizeof(g_MicroProfileHtmlLive_begin_3);
-const char g_MicroProfileHtmlLive_begin_4[] =
-";\n"
+"					LoadSymbolAnimRestart();\n"
 "				}\n"
 "			}\n"
 "		}\n"
@@ -16041,7 +16046,11 @@ const char g_MicroProfileHtmlLive_begin_4[] =
 "		for(let id in CounterFrameData)\n"
 "		{\n"
 "			let Value = CounterFrameData[id];\n"
-"			UpdateFrameDataInternal(id, Value, 0, 0); //UpdateCounterDataInternal(id, Value);\n"
+"			UpdateFrameDataInternal(id, ";
+
+const size_t g_MicroProfileHtmlLive_begin_4_size = sizeof(g_MicroProfileHtmlLive_begin_4);
+const char g_MicroProfileHtmlLive_begin_5[] =
+"Value, 0, 0); //UpdateCounterDataInternal(id, Value);\n"
 "		}\n"
 "		var groups = {};\n"
 "		for(var i = 0; i < F.g.length; ++i)\n"
@@ -16059,11 +16068,7 @@ const char g_MicroProfileHtmlLive_begin_4[] =
 "			if(!TI)\n"
 "			{\n"
 "				TI = { ids:o.gi, a:[], n:o.n, sn:sn };\n"
-"				for(let i = 0; i < TI.id";
-
-const size_t g_MicroProfileHtmlLive_begin_4_size = sizeof(g_MicroProfileHtmlLive_begin_4);
-const char g_MicroProfileHtmlLive_begin_5[] =
-"s.length; ++i)\n"
+"				for(let i = 0; i < TI.ids.length; ++i)\n"
 "				{\n"
 "					TI.a.push(AllocClearedArray(FRAME_COUNT));\n"
 "				}\n"
@@ -16830,7 +16835,7 @@ const char g_MicroProfileHtmlLive_begin_5[] =
 "		x = CanvasRect.width - nMaxWidth;\n"
 "	}\n"
 "\n"
-"	context.fillStyle = \'#1e1f1c\';\n"
+"	/* [UAA] */context.fillStyle = nBackColors[0];\n"
 "	context.fillRect(x-1, y, nMaxWidth+2, nHeight);\n"
 "	context.fillStyle = \'#f8f8f2\';\n"
 "\n"
@@ -16875,7 +16880,7 @@ const char g_MicroProfileHtmlLive_begin_5[] =
 "	var x = 0;\n"
 "	var y = 0;\n"
 "\n"
-"	context.fillStyle = \'#1e1f1c\';\n"
+"	/* [UAA] */context.fillStyle = nBackColors[0];\n"
 "	context.fillRect(x-1, y, nMaxWidth+2, nHeight);\n"
 "	context.fillStyle = \'#f8f8f2\';\n"
 "\n"

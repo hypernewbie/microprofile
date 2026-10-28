@@ -9,7 +9,14 @@ project(
 		'warning_level=3',
 		'b_lto=true',
 		'b_ndebug=if-release',
-		'cpp_std=c++11'
+		# [UAA] - START - MSVC-style compilers have no C++11 mode, and the
+		# MSVC library headers (<ratio>, <type_traits>) do not compile with
+		# it: "use of undeclared identifier '_Carry'".  C++14 is the lowest
+		# standard that clang-cl and MSVC both support, and every compiler
+		# since 2015 provides it, so it is the portable default.  Pass
+		# -Dcpp_std= to override it.
+		'cpp_std=c++14'
+		# [UAA] - END
 	],
 	license: 'MIT',
 	meson_version: '>=0.46.0'

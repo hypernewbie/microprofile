@@ -12750,6 +12750,49 @@ const char g_MicroProfileHtmlLive_begin_2[] =
 "	}\n"
 "}\n"
 "\n"
+"function PresetWantedClearEntry(id)\n"
+"{\n"
+"	if(!PresetWanted)\n"
+"	{\n"
+"		return;\n"
+"	}\n"
+"	let idx = GetTimer(id);\n"
+"	if(idx == null || idx < 0)\n"
+"	{\n"
+"		return;\n"
+"	}\n"
+"	let ClearOne = function(i)\n"
+"	{\n"
+"		let t = TimerArray[i];\n"
+"		let Wanted = PresetWanted[t.idtype];\n"
+"		if(Wanted)\n"
+"		{\n"
+"			delete Wanted[GetFullName(t)];\n"
+"		}\n"
+"		t.presetreq = 0;\n"
+"	};\n"
+"	let t = TimerArray[idx];\n"
+"	if(t.idtype == TYPE_CATEGORY)\n"
+"	{\n"
+"		let ChildIndex = t.firstchild;\n"
+"		while(ChildIndex != -1)\n"
+"		{\n"
+"			ClearOne(ChildIndex);\n"
+"			ChildIndex = TimerArray[ChildIndex].sibling;\n"
+"		}\n"
+"	}\n"
+"	else\n"
+"	{\n"
+"		ClearOne(idx);\n"
+"	}\n"
+"}\n"
+"\n"
+"function UserToggleEntry(id)\n"
+"{\n"
+"	PresetWantedClearEntry(id);\n"
+"	WSSendMessage(\"c\" + id);\n"
+"}\n"
+"\n"
 "function PresetClearLocalEnabled()\n"
 "{\n"
 "	for(var i = 0; i < TimerArray.length; ++i)\n"
@@ -12786,6 +12829,10 @@ const char g_MicroProfileHtmlLive_begin_2[] =
 "	{\n"
 "		PresetWantedSet(NewSettings);\n"
 "		PresetApplyToAll();\n"
+"	}\n"
+"	else\n"
+"	{\n"
+"		PresetWanted = null;\n"
 "	}\n"
 "\n"
 "	if(Settings.FunctionsInstrumented && Apply)\n"
@@ -13311,7 +13358,11 @@ const char g_MicroProfileHtmlLive_begin_2[] =
 "	{\n"
 "		if(!Direction)\n"
 "			Direction = Tweak;\n"
-"		if(Direction<0)\n"
+"	";
+
+const size_t g_MicroProfileHtmlLive_begin_2_size = sizeof(g_MicroProfileHtmlLive_begin_2);
+const char g_MicroProfileHtmlLive_begin_3[] =
+"	if(Direction<0)\n"
 "		{\n"
 "			AutoCaptureSourceIndex--;\n"
 "			if(AutoCaptureSourceIndex<-1)\n"
@@ -13353,11 +13404,7 @@ const char g_MicroProfileHtmlLive_begin_2[] =
 "	let v;\n"
 "	if(Type == \'int\')\n"
 "	{\n"
-"		let newValue = ";
-
-const size_t g_MicroProfileHtmlLive_begin_2_size = sizeof(g_MicroProfileHtmlLive_begin_2);
-const char g_MicroProfileHtmlLive_begin_3[] =
-"prompt(\'\' + Title, \'\' + Value);\n"
+"		let newValue = prompt(\'\' + Title, \'\' + Value);\n"
 "		v = parseInt(newValue);\n"
 "	}\n"
 "	else if(Type == \'float\')\n"
@@ -14158,6 +14205,7 @@ const char g_MicroProfileHtmlLive_begin_3[] =
 "			}\n"
 "			if(InsideClear)\n"
 "			{\n"
+"				PresetWanted = null;\n"
 "				WSSendMessage(\"x\");\n"
 "			}\n"
 "		}\n"
@@ -14165,7 +14213,7 @@ const char g_MicroProfileHtmlLive_begin_3[] =
 "	context.textAlign = \'left\';\n"
 "	if(Selection && MouseReleased && !MouseTaken)\n"
 "	{\n"
-"		WSSendMessage(\"c\" + Selection);\n"
+"		UserToggleEntry(Selection);\n"
 "	}\n"
 "	SizeInfo.h = Y-SizeInfo.y;\n"
 "	return SizeInfo;\n"
@@ -14630,7 +14678,11 @@ const char g_MicroProfileHtmlLive_begin_3[] =
 "	let LoadButtonAnimation  = LoadSymbolAnimUpdateAndGet();\n"
 "\n"
 "	context.textAlign = \'right\';\n"
-"	context.fillStyle = \'#f8f8f2\';\n"
+"	context.fillSt";
+
+const size_t g_MicroProfileHtmlLive_begin_3_size = sizeof(g_MicroProfileHtmlLive_begin_3);
+const char g_MicroProfileHtmlLive_begin_4[] =
+"yle = \'#f8f8f2\';\n"
 "	context.fillText(NumSymbols + \" Symbols \" + FinishedSymbols + \"/\" + ModuleState.length + \" Modules\", X+Width-2, TextY);\n"
 "	context.textAlign = \'center\';\n"
 "\n"
@@ -14659,11 +14711,7 @@ const char g_MicroProfileHtmlLive_begin_3[] =
 "\n"
 "function DrawMenuFunctions()\n"
 "{\n"
-"	if(";
-
-const size_t g_MicroProfileHtmlLive_begin_3_size = sizeof(g_MicroProfileHtmlLive_begin_3);
-const char g_MicroProfileHtmlLive_begin_4[] =
-"FilterInputValueLast != FilterInput.value)\n"
+"	if(FilterInputValueLast != FilterInput.value)\n"
 "	{\n"
 "		nOffsetMenuFunctions = 0;\n"
 "		var m = FilterInput.value.trim();\n"
@@ -14998,7 +15046,7 @@ const char g_MicroProfileHtmlLive_begin_4[] =
 "	DrawMenuRecursive(0, -1);\n"
 "	if(Selection && MouseReleased)\n"
 "	{\n"
-"		WSSendMessage(\"c\" + Selection);\n"
+"		UserToggleEntry(Selection);\n"
 "	}\n"
 "	SizeInfo.h = Y - SizeInfo.y;\n"
 "	return SizeInfo;\n"
@@ -15090,7 +15138,7 @@ const char g_MicroProfileHtmlLive_begin_4[] =
 "	DrawMenuRecursive(0, -1);\n"
 "	if(Selection && MouseReleased)\n"
 "	{\n"
-"		WSSendMessage(\"c\" + Selection);\n"
+"		UserToggleEntry(Selection);\n"
 "	}\n"
 "	SizeInfo.h = Y - SizeInfo.y;\n"
 "	return SizeInfo;\n"
@@ -15396,6 +15444,7 @@ const char g_MicroProfileHtmlLive_begin_4[] =
 "	ModuleState = [];\n"
 "\n"
 "	ResetFrameData();\n"
+"	PresetWanted = null;\n"
 "	window.document.title = \"MP:\" + WSHost;\n"
 "\n"
 "	if(PresetToLoad && PresetToLoad != \"\")\n"
@@ -16019,7 +16068,11 @@ const char g_MicroProfileHtmlLive_begin_4[] =
 "			FD.TimeCallExclAvg[UpdatePos] = FD.AggregateCount ? FD.AggregateExclSum / FD.AggregateCount : 0;\n"
 "			FD.TimeTotal[UpdatePos] = FD.AggregateSum;\n"
 "			FD.TimeExclTotal[UpdatePos] = FD.AggregateExclSum;\n"
-"			FD.CallCount[UpdatePos] = FD.AggregateCount;\n"
+"			FD.CallCount[UpdatePos] = FD.";
+
+const size_t g_MicroProfileHtmlLive_begin_4_size = sizeof(g_MicroProfileHtmlLive_begin_4);
+const char g_MicroProfileHtmlLive_begin_5[] =
+"AggregateCount;\n"
 "			FD.TimeExclAvg[UpdatePos] = FD.Aggregate ? FD.AggregateExclSum / FD.Aggregate : 0;\n"
 "			FD.TimeExclMax[UpdatePos] = FD.AggregateExclMax;\n"
 "			FD.TimeExclMin[UpdatePos] = FD.AggregateExclMin;\n"
@@ -16046,11 +16099,7 @@ const char g_MicroProfileHtmlLive_begin_4[] =
 "		for(let id in CounterFrameData)\n"
 "		{\n"
 "			let Value = CounterFrameData[id];\n"
-"			UpdateFrameDataInternal(id, ";
-
-const size_t g_MicroProfileHtmlLive_begin_4_size = sizeof(g_MicroProfileHtmlLive_begin_4);
-const char g_MicroProfileHtmlLive_begin_5[] =
-"Value, 0, 0); //UpdateCounterDataInternal(id, Value);\n"
+"			UpdateFrameDataInternal(id, Value, 0, 0); //UpdateCounterDataInternal(id, Value);\n"
 "		}\n"
 "		var groups = {};\n"
 "		for(var i = 0; i < F.g.length; ++i)\n"
